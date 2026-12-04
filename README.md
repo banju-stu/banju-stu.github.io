@@ -27,22 +27,6 @@
 - TapTap 厂商主页：https://www.taptap.cn/developer/101611
 - GitHub 组织：https://github.com/banju-stu
 
-## 本站技术说明
-
-- 纯静态 HTML / CSS，无构建步骤、无前端框架、无后端依赖
-- 根目录 `index.html` 为首页；`docs/yzzx/privacy.html` 为《幽紫之下》隐私政策页
-- `assets/` 存放 logo、网站 icon 与游戏截图；favicon 提供 ICO 及 16/32/180/192/512 多尺寸 PNG
-- `.nojekyll` 用于关闭 Jekyll 处理，确保 `docs/` 下的页面按原样发布
-
-本地预览：
-
-```bash
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000
-```
-
-推送到 `main` 分支后，GitHub Pages 会自动发布，通常数十秒内生效。
-
 ## 版权
 
 本站游戏作品、名称及相关标识版权归半局工作室或相应权利人所有。页面中出现的第三方名称与标识（包括但不限于 TapTap、GitHub）归其各自权利人所有，仅用于标示游戏入口与外部链接，不作为识别商品或服务来源之用；本作品的来源标识为 BANJU 半局工作室及本站所示自有 Logo。本站与相关权利人无授权、代言或合作关系。未经书面许可，请勿转载本站内容或用于商业用途。
