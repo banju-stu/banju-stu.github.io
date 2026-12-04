@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BANJU 工作室 | 独立游戏开发</title>
+    <meta name="description" content="BANJU 半局工作室 —— 独立游戏开发。作品：《铁雾》《幽紫之下》。开局已过，结局未至。">
+    <title>BANJU 半局工作室 | 独立游戏开发</title>
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+    <meta name="theme-color" content="#0f0f13">
     <style>
-        /* 基础设置与暗黑渐变背景 */
         :root {
             --primary: #6e56cf;
             --bg-dark: #0f0f13;
@@ -13,59 +20,57 @@
             --border: rgba(255, 255, 255, 0.08);
             --text-main: #ededed;
             --text-muted: #a1a1aa;
+            --live: #34d399;
+            --coming: #f0b429;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-dark);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 50%, rgba(110, 86, 207, 0.15), transparent 25%),
                 radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1), transparent 25%);
             color: var(--text-main);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            padding: 48px 20px 24px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* 主容器 */
-        .container {
-            max-width: 800px;
-            width: 100%;
-        }
+        .container { max-width: 900px; width: 100%; margin: 0 auto; }
 
-        /* 头部区域 */
+        /* 头部：宣纸牌匾 */
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 44px;
             animation: fadeInDown 0.8s ease-out;
         }
 
-        .logo {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+        .banner-plate {
+            display: inline-block;
+            background: #F7F3EA;
+            border-radius: 14px;
+            padding: 10px 18px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .banner-plate img {
+            display: block;
+            width: 100%;
+            max-width: 620px;
+            height: auto;
         }
 
         .slogan {
-            font-size: 1.1rem;
+            margin-top: 22px;
+            font-size: 1.05rem;
             color: var(--text-muted);
             font-style: italic;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
-        /* 毛玻璃卡片通用样式 */
+        /* 毛玻璃卡片通用 */
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -79,16 +84,11 @@
             opacity: 0;
         }
 
-        .card:nth-child(2) { animation-delay: 0.1s; }
-        .card:nth-child(3) { animation-delay: 0.2s; }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+        .card:nth-of-type(2) { animation-delay: 0.1s; }
+        .card:nth-of-type(3) { animation-delay: 0.2s; }
 
         h2 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
@@ -104,148 +104,277 @@
             border-radius: 2px;
         }
 
-        p {
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 12px;
+        p { color: var(--text-muted); line-height: 1.75; margin-bottom: 10px; }
+        p:last-child { margin-bottom: 0; }
+
+        /* 关于工作室 */
+        .about-body { display: flex; gap: 24px; align-items: center; }
+        .about-text { flex: 1; }
+        .brand-seal {
+            width: 96px;
+            height: 96px;
+            flex: 0 0 96px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
 
-        /* 游戏展示占位区 */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        .game-item {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px dashed var(--border);
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* 按钮与链接 */
-        .actions {
-            display: flex;
-            gap: 16px;
-            margin-top: 24px;
-            flex-wrap: wrap;
-        }
+        .actions { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 24px;
+            gap: 8px;
+            padding: 11px 22px;
             border-radius: 8px;
             font-weight: 600;
             text-decoration: none;
             transition: all 0.2s ease;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .btn-primary {
             background-color: var(--primary);
-            color: white;
+            color: #fff;
             box-shadow: 0 4px 14px rgba(110, 86, 207, 0.4);
         }
+        .btn-primary:hover { background-color: #5b45b0; box-shadow: 0 6px 20px rgba(110, 86, 207, 0.6); }
 
-        .btn-primary:hover {
-            background-color: #5b45b0;
-            box-shadow: 0 6px 20px rgba(110, 86, 207, 0.6);
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.3); }
+
+        .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+
+        /* 游戏卡片 */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 22px;
         }
 
-        .btn-outline {
-            background-color: transparent;
-            color: var(--text-main);
+        .game-item {
+            background: rgba(0, 0, 0, 0.32);
             border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .btn-outline:hover {
-            background-color: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.3);
+        .game-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
         }
+
+        .game-cover {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 8;
+            overflow: hidden;
+            background: #0b0b10;
+        }
+
+        .game-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .game-item:hover .game-cover img { transform: scale(1.05); }
+        .game-cover.yzzx img { object-position: center 42%; }
+
+        .cover-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+        }
+
+        .status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+        .status-live { background: rgba(52, 211, 153, 0.16); color: var(--live); border: 1px solid rgba(52, 211, 153, 0.4); }
+        .status-live::before { background: var(--live); box-shadow: 0 0 8px var(--live); }
+        .status-coming { background: rgba(240, 180, 41, 0.14); color: var(--coming); border: 1px solid rgba(240, 180, 41, 0.4); }
+        .status-coming::before { background: var(--coming); box-shadow: 0 0 8px var(--coming); }
+
+        .game-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--text-main);
+        }
+
+        .game-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+
+        .game-desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-muted); flex: 1; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 18px; }
+
+        .tag {
+            font-size: 0.72rem;
+            color: #c4b5fd;
+            background: rgba(110, 86, 207, 0.12);
+            border: 1px solid rgba(110, 86, 207, 0.28);
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+
+        .game-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .game-actions .btn { padding: 9px 18px; font-size: 0.86rem; }
+
+        .text-link { color: var(--text-muted); font-size: 0.8rem; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+        .text-link:hover { color: var(--text-main); border-bottom-style: solid; }
 
         /* 页脚 */
         .footer {
             text-align: center;
             margin-top: 40px;
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
+            line-height: 1.9;
             animation: fadeIn 1s ease-out forwards;
             opacity: 0;
             animation-delay: 0.5s;
         }
 
-        /* 动画效果 */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .footer a { color: var(--text-muted); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+        .footer a:hover { color: var(--text-main); }
+
+        .legal-note {
+            display: block;
+            max-width: 660px;
+            margin: 12px auto 0;
+            font-size: 0.72rem;
+            line-height: 1.8;
+            color: #6b6b73;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* 移动端适配 */
-        @media (max-width: 600px) {
-            .logo { font-size: 2.2rem; }
-            .card { padding: 20px; }
+        @media (max-width: 640px) {
+            body { padding: 28px 14px 20px; }
+            .banner-plate { padding: 8px 12px; }
+            .slogan { font-size: 0.92rem; letter-spacing: 2px; }
+            .card { padding: 22px; }
+            .about-body { flex-direction: column-reverse; align-items: flex-start; }
+            .brand-seal { width: 76px; height: 76px; flex-basis: 76px; }
             .actions { flex-direction: column; }
-            .btn { width: 100%; }
+            .actions .btn { width: 100%; }
+            .game-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- 头部 LOGO 与 Slogan -->
+        <!-- 头部：横幅 logo 牌匾 -->
         <header class="header">
-            <div class="logo">BANJU</div>
+            <div class="banner-plate">
+                <img src="assets/banju-banner.png" alt="BANJU 半局工作室">
+            </div>
             <div class="slogan">开局已过，结局未至。</div>
         </header>
 
-        <!-- 关于我们卡片 -->
+        <!-- 关于工作室 -->
         <section class="card">
             <h2>关于工作室</h2>
-            <p>这里是 BANJU，一个专注于创造独特体验的独立游戏开发工作室。</p>
-            <p>我们相信游戏不仅是娱乐，更是第九艺术。目前正在努力打磨我们的第一款作品，敬请期待。</p>
-            <div class="actions">
-                <!-- 已经为你修复了链接，指向你的 GitHub 主页 -->
-                <a href="https://github.com/banju-stu" target="_blank" class="btn btn-primary">
-                    <svg style="width:20px;height:20px;margin-right:8px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    访问 GitHub
-                </a>
+            <div class="about-body">
+                <div class="about-text">
+                    <p>这里是 BANJU 半局工作室，一个专注于创造独特体验的独立游戏开发团队。</p>
+                    <p>我们偏爱小体量、有想法的作品。目前《铁雾》已正式上线，《幽紫之下》正在 TapTap 预约中，更多项目陆续打磨中。</p>
+                    <div class="actions">
+                        <a href="https://www.taptap.cn/developer/101611" target="_blank" rel="noopener" class="btn btn-primary">
+                            访问厂商主页
+                        </a>
+                    </div>
+                </div>
+                <img class="brand-seal" src="assets/banju-logo.png" alt="半局工作室标准 Logo">
             </div>
         </section>
 
-        <!-- 游戏作品展示卡片 -->
+        <!-- 游戏作品 -->
         <section class="card">
             <h2>我们的游戏</h2>
-            <p>首个项目正在秘密开发中，后续将在此处展示。</p>
             <div class="game-grid">
-                <div class="game-item">
-                    <strong>Project: Banju</strong>
-                    <br><br>
-                    Coming Soon...
-                </div>
-                <!-- 你可以复制上面的 <div class="game-item"> 来添加更多游戏 -->
+
+                <!-- 铁雾 -->
+                <article class="game-item">
+                    <div class="game-cover">
+                        <img src="assets/tiewu-shot1.jpg" alt="《铁雾》游戏宣传图" loading="lazy">
+                        <div class="cover-shade"></div>
+                        <span class="status status-live">已上线</span>
+                    </div>
+                    <div class="game-body">
+                        <div class="game-title">铁雾</div>
+                        <div class="game-meta">2026.12.01 上线 · TapTap 小游戏</div>
+                        <p class="game-desc">把经典坦克大战与战争迷雾结合的策略射击游戏。视野之外全是未知——照明弹、雷达、无人机帮你点亮敌人位置，而每一发炮弹都要精打细算。绕墙、钻树林、卡住视线，用判断和操作逐个击破敌军。单机闯关，随开随玩。</p>
+                        <div class="tags">
+                            <span class="tag">射击</span>
+                            <span class="tag">军事</span>
+                            <span class="tag">战争迷雾</span>
+                            <span class="tag">单机闯关</span>
+                        </div>
+                        <div class="game-actions">
+                            <a href="https://www.taptap.cn/app/1113919" target="_blank" rel="noopener" class="btn btn-primary">前往 TapTap 下载</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 幽紫之下 -->
+                <article class="game-item">
+                    <div class="game-cover yzzx">
+                        <img src="assets/yzzx-shot1.jpg" alt="《幽紫之下》游戏实机截图" loading="lazy">
+                        <div class="cover-shade"></div>
+                        <span class="status status-coming">预约中</span>
+                    </div>
+                    <div class="game-body">
+                        <div class="game-title">幽紫之下</div>
+                        <div class="game-meta">竖屏极简塔防 · TapTap 预约中</div>
+                        <p class="game-desc">竖屏极简塔防，融合经典即时战略与割草放置。尸潮汹涌，守住基地——它不太像传统塔防，更像用建筑养出一支会自己打仗的军队：你决定兵种、进化和补兵时机，战斗交给它们。</p>
+                        <div class="tags">
+                            <span class="tag">策略</span>
+                            <span class="tag">塔防</span>
+                            <span class="tag">即时战略</span>
+                            <span class="tag">割草放置</span>
+                        </div>
+                        <div class="game-actions">
+                            <a href="https://www.taptap.cn/app/1043661" target="_blank" rel="noopener" class="btn btn-primary">前往 TapTap 预约</a>
+                            <a href="docs/yzzx/privacy.html" class="text-link" target="_blank" rel="noopener">隐私政策</a>
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </section>
 
-        <!-- 页脚版权信息 -->
         <footer class="footer">
-            &copy; 2024 BANJU Studio. All Rights Reserved.
+            <a href="https://github.com/banju-stu" target="_blank" rel="noopener">GitHub</a><br>
+            &copy; 2026 BANJU 半局工作室. All Rights Reserved.<br>
+            开局已过，结局未至。
+            <span class="legal-note">本站所示游戏作品、名称及相关标识版权归半局工作室或相应权利人所有。页面中出现的第三方名称与标识（包括但不限于 TapTap、GitHub）归其各自权利人所有，仅用于标示下载渠道与外部链接，非商标性使用，不构成与相关权利人的授权、代言或合作关系。未经书面许可，请勿转载本站内容或用于商业用途。</span>
         </footer>
     </div>
 
